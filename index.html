@@ -411,6 +411,186 @@
             transition: none;
         }
     }
+
+/* CLEAN ASCII OUTRO */
+
+#ascii-outro {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: 90vh;
+    padding: 100px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(88, 24, 130, 0.20),
+        transparent 75%
+    );
+}
+
+.ascii-container {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.ascii-scene {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    overflow: visible;
+    gap: 0;
+}
+
+.ascii-scene pre {
+    display: block;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+    font-family: "Courier New", monospace;
+    font-size: 5px;
+    font-weight: normal;
+    line-height: 1.08;
+    letter-spacing: 0;
+    white-space: pre;
+    text-align: left;
+}
+
+.ascii-globe {
+    color: #e9c8ff;
+    text-shadow:
+        0 0 4px #a020f0,
+        0 0 10px #a020f0,
+        0 0 20px #a020f0,
+        0 0 35px #8a2be2,
+        0 0 55px #6a0dad;
+}
+
+.ascii-hand {
+    color: #e9c8ff;
+    text-shadow:
+        0 0 4px #c084fc,
+        0 0 12px #a020f0,
+        0 0 25px #a020f0,
+        0 0 40px #8a2be2,
+        0 0 65px #6a0dad;
+}
+
+.ascii-message {
+    white-space: pre-line;
+    min-height: 2.9em;
+    margin-top: 38px;
+    color: #c084fc !important;
+    -webkit-text-fill-color: #c084fc;
+    font-family: "Courier New", monospace;
+    font-size: clamp(17px, 2.6vw, 28px);
+    line-height: 1.45;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow:
+        0 0 5px #a020f0,
+        0 0 15px #a020f0,
+        0 0 30px #8a2be2,
+        0 0 55px #6a0dad;
+}
+
+.ascii-message::after {
+    content: "▋";
+    color: #e9c8ff;
+    margin-left: 5px;
+    animation: asciiCursor 0.75s steps(2, end) infinite;
+}
+
+@keyframes asciiCursor {
+    50% { opacity: 0; }
+}
+
+@media (max-width: 600px) {
+    #ascii-outro {
+        min-height: 75vh;
+        padding: 75px 5px;
+    }
+
+    .ascii-scene pre {
+        font-size: 2.5px;
+    }
+
+.ascii-message {
+    white-space: pre-line;
+    min-height: 2.9em;
+    margin-top: 38px;
+    color: #c084fc;
+    font-family: "Courier New", monospace;
+    font-size: clamp(17px, 2.6vw, 28px);
+    line-height: 1.45;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow:
+        0 0 5px #a020f0,
+        0 0 12px #a020f0,
+        0 0 25px #8a2be2,
+        0 0 45px #6a0dad;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+.ascii-globe,
+.ascii-hand {
+    color: #d8b4fe;
+    text-shadow:
+        0 0 2px #a020f0,
+        0 0 5px rgba(160, 32, 240, 0.65);
+}
+
+/* Stronger purple highlights */
+.ascii-globe {
+    text-shadow:
+        0 0 2px #a020f0,
+        0 0 6px rgba(160, 32, 240, 0.8);
+}
+
+.ascii-hand {
+    text-shadow:
+        0 0 2px #c084fc,
+        0 0 7px rgba(160, 32, 240, 0.8);
+}
+
+    .ascii-message::after {
+        animation: none;
+    }
+
+.ascii-message {
+    color: #c084fc !important;
+    -webkit-text-fill-color: #c084fc !important;
+    text-shadow:
+        0 0 5px #a020f0,
+        0 0 12px #a020f0,
+        0 0 25px #8a2be2,
+        0 0 45px #6a0dad !important;
+}
+
+.ascii-message::after {
+    color: #e9c8ff !important;
+}
+
+#outro-slogan,
+.ascii-message {
+    color: #c084fc !important;
+    -webkit-text-fill-color: #c084fc !important;
+    text-shadow:
+        0 0 5px #a020f0,
+        0 0 15px #a020f0,
+        0 0 30px #8a2be2,
+        0 0 50px #6a0dad !important;
+}
+}
+
 </style>
 </head>
 
@@ -515,6 +695,80 @@
         </section>
 
     </div>
+
+
+<section id="ascii-outro">
+
+    <div class="ascii-scene">
+
+        <pre class="ascii-globe">
+                      :+#@@@@@@@@@@@@@@@@@@@@@%+-.
+                  .=#@@@@#+--%@@@+@@@+%@@%=-+#@@@@%+:
+                -#@@@%+:   -%@@*  %@@. +@@@=   .=*@@@%=
+              -%@@%=.     *@@%:   %@@:  .#@@#.     -#@@@+.
+            :%@@@*.     .%@@*     %@@:    +@@@:      =@@@@+
+           *@@@@@@@#+-.:%@@=      %@@:     -@@@- :=#@@@@%@@%:
+         .%@@*  :=#@@@@@@@@=::.. .%@@:  .::-#@@@@@@@%+-  =@@@=
+        :@@@=       .=@@@@@@@@@@@@@@@@@@@@@@@@@@@+:       .%@@=
+       .@@@-         +@@# ..:===++@@@*++==-:. +@@#         .%@@=
+       #@@=         .@@@.         %@@.         %@@-         .@@@:
+      =@@#          *@@+          %@@:         -@@%          =@@#
+      %@@:          @@@.          %@@:          @@@:          %@@:
+     :@@%          :@@#           %@@.          *@@=          +@@+
+     =@@%----------*@@%-----------@@@=----------#@@#----------*@@#
+     +@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%
+     =@@%::::::::::*@@%::::::::::-@@@=::::::::::#@@#::::::::::*@@#
+     :@@%          :@@#           %@@.          *@@=          +@@+
+      %@@:          @@@.          %@@:          @@@:          %@@:
+      =@@#          *@@+          %@@:         -@@%          =@@#
+       #@@=         .@@@.        .@@@-.        %@@-         .@@@:
+       .@@@-         +@@#=*#%@@@@@@@@@@@@@%#*+*@@#         .%@@=
+        :@@@=     :=*%@@@@@@%#*+++@@@*+++#%%@@@@@@#+-.    :%@@=
+         .%@@*:=#@@@@%*%@@*       %@@.      =@@@*#@@@@%+:=@@@-
+           *@@@@@#=:   .%@@+      %@@:     =@@@:   .=*@@@@@%:
+            :%@@%-      .%@@#     %@@:    +@@@:      .#@@@=
+              -%@@%+.     *@@%-   %@@:  .#@@#.     -#@@@+
+                :*@@@%+:   -%@@*. %@@. +@@@=   .=#@@@%=
+                   -#@@@@%*--%@@@+@@@*%@@%=-+#@@@@%+.
+                      :=#@@@@@@@@@@@@@@@@@@@@@#+-.
+                           :-=+*#######*++=:.
+        </pre>
+
+        <pre class="ascii-hand" id="ascii-hand">
+
+                                                           .-#@@@@@@@@
+                                                   .:-=*#%@@@@@@@@@@@@
+                      .:==+*##+=::        .:-=+*#%%@@@@@@@@@@@@@@@@@@@
+                 .#%%@@@@@@@@@@@@@@%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+                .-%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+            :=*%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+      .:=+#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     -@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     -%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%
+     .=%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%*=:.
+   :*@@@@@@@@@@@*+*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%=.
+-*@@@@@@@@@%#+: :%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*
+#@@@@@@@#:     =@@@@@@@@@@@@@@%%%%%%@@@@@@@@@@@@@@@@@@@@@@+
+ .=**+-.      +@@@@@@@@@@@@#-       .:*@@@@@@@@@@@@@@@@@@:
+             *@@@@@@@@*+=:             :#@@@@@@@@@@@@@@*.
+            =@@@@@@@%:                   +@@@@@@@@@@@@=
+            #@@@@@@+                     =@@@@@@@@@@#.
+            %@@@@@-                     +@@@@@@@@@*:
+           .@@@@@*                     +@@@@@@@@%:
+           .#%%#-                     +@@@@@@@@#
+                                     .@@@@@@@@*
+                                     +@@@@@@@-
+                                     +@@@@@@-
+                                     :@@@@@+
+                                      =%@@%
+                                        ..
+        </pre>
+
+    </div>
+
+    <div id="ascii-message" class="ascii-message"></div>
+
+</section>
 
     <script>
         /* Create falling stars */
@@ -838,6 +1092,76 @@
         console.error("Music could not start:", error);
     }
 });
+
+        /* ASCII OUTRO ANIMATION */
+
+const asciiOutro = document.getElementById("ascii-outro");
+const hand = document.getElementById("ascii-hand");
+const message = document.getElementById("ascii-message");
+
+const finalSlogan = "If we discover,\npublish it";
+const scrambleCharacters = "!@#$%^&*+=<>?/\\[]{}:;~";
+
+let sloganStarted = false;
+
+function moveHandOnScroll() {
+    const rect = asciiOutro.getBoundingClientRect();
+    const height = window.innerHeight;
+
+    let progress = (height - rect.top) / (height * 0.8);
+    progress = Math.max(0, Math.min(1, progress));
+
+    const start = 150;
+    const end = 0;
+
+    hand.style.transform =
+        `translateX(${start - (start - end) * progress}px)`;
+
+    if (progress > 0.35 && !sloganStarted) {
+        sloganStarted = true;
+        animateSlogan();
+    }
+}
+
+function animateSlogan() {
+    let frame = 0;
+    const duration = 45;
+
+    const interval = setInterval(() => {
+        let output = "";
+
+        for (let i = 0; i < finalSlogan.length; i++) {
+            const char = finalSlogan[i];
+
+            if (char === "\n") {
+                output += "\n";
+            } else if (frame > (i / finalSlogan.length) * duration) {
+                output += char;
+            } else {
+                output += scrambleCharacters[
+                    Math.floor(Math.random() * scrambleCharacters.length)
+                ];
+            }
+        }
+
+        message.textContent = output;
+        frame++;
+
+        if (frame > duration) {
+            clearInterval(interval);
+            message.textContent = finalSlogan;
+        }
+    }, 45);
+}
+
+window.addEventListener("scroll", moveHandOnScroll, {
+    passive: true
+});
+
+window.addEventListener("resize", moveHandOnScroll);
+
+moveHandOnScroll();
+
     </script>
 </body>
 </html>
